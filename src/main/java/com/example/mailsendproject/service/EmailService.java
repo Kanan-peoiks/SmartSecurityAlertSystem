@@ -1,0 +1,28 @@
+package com.example.mailsendproject.service;
+
+
+import lombok.AllArgsConstructor;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.stereotype.Service;
+
+@Service
+public class EmailService {
+    private final JavaMailSender mailSender;
+
+    public EmailService(JavaMailSender mailSender) {
+        this.mailSender = mailSender;
+    }
+
+    public void sendSimpleEmail(String to, String subject, String body) {
+
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(to); // KIME
+        message.setSubject(subject); //BASLIQ
+        message.setText(body); //ESAS METN
+        message.setFrom("noreply@securityapp.com"); //CAVAB QAYTARMA
+
+        mailSender.send(message);
+    }
+}
+
